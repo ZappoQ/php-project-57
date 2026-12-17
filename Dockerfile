@@ -1,4 +1,3 @@
-cat > Dockerfile << 'EOF'
 FROM php:8.5-cli
 
 RUN apt-get update && apt-get install -y \
@@ -28,4 +27,3 @@ RUN pnpm run build
 RUN touch database/database.sqlite
 
 CMD ["bash", "-c", "php artisan migrate:refresh --seed --force && php artisan serve --host=0.0.0.0 --port=$PORT"]
-EOF
