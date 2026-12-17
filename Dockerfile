@@ -21,7 +21,7 @@ WORKDIR /app
 
 COPY . .
 RUN composer install --no-interaction --prefer-dist
-RUN pnpm install --frozen-lockfile
+RUN pnpm install
 RUN pnpm run build
 
 RUN touch database/database.sqlite
