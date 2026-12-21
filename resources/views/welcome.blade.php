@@ -10,10 +10,10 @@
 <nav class="bg-white border-b border-gray-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-16">
-            <a href="/" class="text-lg font-semibold text-gray-900">Менеджер задач</a>
+            <a href="{{ route('tasks.index') }}" class="text-lg font-semibold text-gray-900">Менеджер задач</a>
 
             <div class="hidden sm:flex items-center gap-8">
-                <a href="{{ route('dashboard') }}" class="text-gray-700 hover:text-gray-900">Задачи</a>
+                <a href="{{ route('tasks.index') }}" class="text-gray-700 hover:text-gray-900">Задачи</a>
                 <a href="{{ route('task_statuses.index') }}" class="text-gray-700 hover:text-gray-900">Статусы</a>
                 <span class="text-gray-500">Метки</span>
             </div>

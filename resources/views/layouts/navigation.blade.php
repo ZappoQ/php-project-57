@@ -2,13 +2,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16 items-center">
             <div class="flex items-center">
-                <a href="{{ route('dashboard') }}" class="text-lg font-semibold text-gray-800">
+                <a href="{{ route('tasks.index') }}" class="text-lg font-semibold text-gray-800">
                     Менеджер задач
                 </a>
             </div>
 
             <div class="hidden sm:flex sm:items-center sm:space-x-8">
-                <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                <x-nav-link :href="route('tasks.index')" :active="request()->routeIs('tasks.*')">
                     {{ __('Задачи') }}
                 </x-nav-link>
                 <x-nav-link :href="route('task_statuses.index')" :active="request()->routeIs('task_statuses.*')">
@@ -48,7 +48,7 @@
 
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            <x-responsive-nav-link :href="route('tasks.index')" :active="request()->routeIs('tasks.*')">
                 {{ __('Задачи') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('task_statuses.index')" :active="request()->routeIs('task_statuses.*')">
