@@ -7,7 +7,7 @@
                 {{ html()->form('POST', route('tasks.store'))->open() }}
                 <div class="mb-4">
                     {{ html()->label('Имя', 'name')->class('block text-sm font-medium text-gray-700') }}
-                    {{ html()->text('name', old('name'))->class('mt-1 block w-full border-gray-300 rounded-md shadow-sm')->required() }}
+                    {{ html()->text('name', old('name'))->class('mt-1 block w-full border-gray-300 rounded-md shadow-sm') }}
                     @error('name')
                     <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                     @enderror
@@ -23,7 +23,7 @@
 
                 <div class="mb-4">
                     {{ html()->label('Статус', 'status_id')->class('block text-sm font-medium text-gray-700') }}
-                    {{ html()->select('status_id', $statuses->pluck('name', 'id'), old('status_id'))->class('mt-1 block w-full border-gray-300 rounded-md shadow-sm')->required() }}
+                    {{ html()->select('status_id', $statuses->pluck('name', 'id'), old('status_id'))->class('mt-1 block w-full border-gray-300 rounded-md shadow-sm') }}
                     @error('status_id')
                     <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                     @enderror

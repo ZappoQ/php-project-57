@@ -21,11 +21,9 @@
 
             @auth
                 <div class="hidden sm:flex sm:items-center">
-                    <form method="POST" action="{{ route('logout') }}">
+                    <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Выход</a>
+                    <form id="logout-form" method="POST" action="{{ route('logout') }}" class="hidden">
                         @csrf
-                        <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
-                            {{ __('Выход') }}
-                        </button>
                     </form>
                 </div>
             @else
@@ -67,12 +65,9 @@
                 </div>
                 <div class="mt-3 space-y-1">
                     <x-responsive-nav-link :href="route('profile.edit')">{{ __('Профиль') }}</x-responsive-nav-link>
-                    <form method="POST" action="{{ route('logout') }}">
+                    <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form-mobile').submit();" class="block w-full ps-3 pe-4 py-2 border-l-4 border-transparent text-start text-base font-medium text-gray-600 hover:text-gray-800 hover:bg-gray-50 hover:border-gray-300 focus:outline-none focus:text-gray-800 focus:bg-gray-50 focus:border-gray-300 transition duration-150 ease-in-out">Выход</a>
+                    <form id="logout-form-mobile" method="POST" action="{{ route('logout') }}" class="hidden">
                         @csrf
-                        <x-responsive-nav-link :href="route('logout')"
-                                               onclick="event.preventDefault(); this.closest('form').submit();">
-                            {{ __('Выход') }}
-                        </x-responsive-nav-link>
                     </form>
                 </div>
             </div>

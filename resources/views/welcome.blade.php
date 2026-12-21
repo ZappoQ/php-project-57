@@ -20,9 +20,9 @@
 
             <div class="hidden sm:flex items-center gap-3">
                 @auth
-                    <form method="POST" action="{{ route('logout') }}">
+                    <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form-welcome').submit();" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Выход</a>
+                    <form id="logout-form-welcome" method="POST" action="{{ route('logout') }}" class="hidden">
                         @csrf
-                        <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Выход</button>
                     </form>
                 @else
                     <a href="{{ route('login') }}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Вход</a>

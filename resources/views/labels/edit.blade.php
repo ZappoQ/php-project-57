@@ -7,7 +7,7 @@
                 {{ html()->modelForm($label, 'PUT', route('labels.update', $label))->open() }}
                 <div class="mb-4">
                     {{ html()->label('Имя', 'name')->class('block text-sm font-medium text-gray-700') }}
-                    {{ html()->text('name')->class('mt-1 block w-full border-gray-300 rounded-md shadow-sm')->required() }}
+                    {{ html()->text('name')->class('mt-1 block w-full border-gray-300 rounded-md shadow-sm') }}
                     @error('name')
                     <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                     @enderror
