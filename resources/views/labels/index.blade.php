@@ -34,10 +34,10 @@
                             @auth
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center space-x-4">
-                                        <form method="POST" action="{{ route('labels.destroy', $label) }}" onsubmit="return confirm('Вы уверены?');" class="inline">
+                                        <a href="#" onclick="event.preventDefault(); if (confirm('Вы уверены?')) { document.getElementById('delete-form-{{ $label->id }}').submit(); }" class="text-red-600 hover:text-red-800">Удалить</a>
+                                        <form id="delete-form-{{ $label->id }}" method="POST" action="{{ route('labels.destroy', $label) }}" class="hidden">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-800">Удалить</button>
                                         </form>
                                         <a href="{{ route('labels.edit', $label) }}" class="text-blue-600 hover:text-blue-800">Изменить</a>
                                     </div>

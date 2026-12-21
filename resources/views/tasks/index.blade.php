@@ -4,13 +4,47 @@
             <h1 class="text-3xl font-bold text-gray-900 mb-4">Задачи</h1>
 
             <div class="flex flex-wrap items-center gap-2 mb-4">
-                {{ html()->form('GET', route('tasks.index'))->class('flex flex-wrap items-center gap-2')->open() }}
-                {{ html()->select('filter[status_id]', ['' => 'Статус'] + $statuses->pluck('name', 'id')->toArray(), request('filter.status_id'))->class('w-48 border-gray-300 rounded-md shadow-sm text-sm') }}
-                {{ html()->select('filter[created_by_id]', ['' => 'Автор'] + $users->pluck('name', 'id')->toArray(), request('filter.created_by_id'))->class('w-48 border-gray-300 rounded-md shadow-sm text-sm') }}
-                {{ html()->select('filter[assigned_to_id]', ['' => 'Исполнитель'] + $users->pluck('name', 'id')->toArray(), request('filter.assigned_to_id'))->class('w-48 border-gray-300 rounded-md shadow-sm text-sm') }}
-                {{ html()->select('filter[labels]', ['' => 'Метка'] + $labels->pluck('name', 'id')->toArray(), request('filter.labels'))->class('w-48 border-gray-300 rounded-md shadow-sm text-sm') }}
-                {{ html()->submit('Применить')->class('bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm') }}
-                {{ html()->form()->close() }}
+                <form method="GET" action="{{ route('tasks.index') }}" class="flex flex-wrap items-center gap-2">
+                    <select name="filter[status_id]" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
+                        <option value="">Статус</option>
+                        @foreach ($statuses as $status)
+                            <option value="{{ $status->id }}" @selected(request('filter.status_id') == $status->id)>
+                                {{ $status->name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <select name="filter[created_by_id]" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
+                        <option value="">Автор</option>
+                        @foreach ($users as $user)
+                            <option value="{{ $user->id }}" @selected(request('filter.created_by_id') == $user->id)>
+                                {{ $user->name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <select name="filter[assigned_to_id]" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
+                        <option value="">Исполнитель</option>
+                        @foreach ($users as $user)
+                            <option value="{{ $user->id }}" @selected(request('filter.assigned_to_id') == $user->id)>
+                                {{ $user->name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <select name="filter[labels]" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
+                        <option value="">Метка</option>
+                        @foreach ($labels as $label)
+                            <option value="{{ $label->id }}" @selected(request('filter.labels') == $label->id)>
+                                {{ $label->name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm">
+                        Применить
+                    </button>
+                </form>
 
                 @auth
                     <a href="{{ route('tasks.create') }}" class="ml-auto bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm">
@@ -52,10 +86,10 @@
                                     <div class="flex items-center space-x-4">
                                         <a href="{{ route('tasks.edit', $task) }}" class="text-blue-600 hover:text-blue-800">Изменить</a>
                                         @if (auth()->id() === $task->created_by_id)
-                                            <form method="POST" action="{{ route('tasks.destroy', $task) }}" onsubmit="return confirm('Вы уверены?');" class="inline">
+                                            <a href="#" onclick="event.preventDefault(); if (confirm('Вы уверены?')) { document.getElementById('delete-form-{{ $task->id }}').submit(); }" class="text-red-600 hover:text-red-800">Удалить</a>
+                                            <form id="delete-form-{{ $task->id }}" method="POST" action="{{ route('tasks.destroy', $task) }}" class="hidden">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="text-red-600 hover:text-red-800">Удалить</button>
                                             </form>
                                         @endif
                                     </div>

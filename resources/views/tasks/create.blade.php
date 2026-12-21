@@ -37,27 +37,9 @@
                     @enderror
                 </div>
 
-                <div class="mb-4 relative"
-                     x-data="{ open: false, selected: {{ json_encode(array_map('intval', old('labels', []))) }}, labels: {{ json_encode($labels->pluck('name', 'id')) }} }">
-                    {{ html()->label('Метки')->class('block text-sm font-medium text-gray-700 mb-2') }}
-                    <button type="button" @click="open = !open"
-                            class="w-full text-left border border-gray-300 rounded-md shadow-sm px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <span x-show="selected.length === 0">Выбрать метки</span>
-                        <span x-show="selected.length > 0" x-text="selected.map(id => labels[id]).join(', ')"></span>
-                        <span class="float-right">▾</span>
-                    </button>
-                    <div x-show="open" @click.away="open = false"
-                         class="absolute z-50 mt-1 w-full bg-white border border-gray-300 rounded-md shadow-lg p-3 max-h-60 overflow-y-auto">
-                        @foreach ($labels as $label)
-                            <label class="flex items-center py-1">
-                                <input type="checkbox" name="labels[]" value="{{ $label->id }}"
-                                       x-model.number="selected"
-                                       class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500"
-                                    @checked(in_array($label->id, old('labels', [])))>
-                                <span class="ms-2 text-sm text-gray-700">{{ $label->name }}</span>
-                            </label>
-                        @endforeach
-                    </div>
+                <div class="mb-4">
+                    {{ html()->label('Метки', 'labels')->class('block text-sm font-medium text-gray-700') }}
+                    {{ html()->multiselect('labels[]', $labels->pluck('name', 'id'), old('labels', []))->class('mt-1 block w-full border-gray-300 rounded-md shadow-sm') }}
                     @error('labels')
                     <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                     @enderror

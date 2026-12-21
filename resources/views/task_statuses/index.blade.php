@@ -32,10 +32,10 @@
                             @auth
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center space-x-4">
-                                        <form method="POST" action="{{ route('task_statuses.destroy', $status) }}" onsubmit="return confirm('Вы уверены?');" class="inline">
+                                        <a href="#" onclick="event.preventDefault(); if (confirm('Вы уверены?')) { document.getElementById('delete-form-{{ $status->id }}').submit(); }" class="text-red-600 hover:text-red-800">Удалить</a>
+                                        <form id="delete-form-{{ $status->id }}" method="POST" action="{{ route('task_statuses.destroy', $status) }}" class="hidden">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-800">Удалить</button>
                                         </form>
                                         <a href="{{ route('task_statuses.edit', $status) }}" class="text-blue-600 hover:text-blue-800">Изменить</a>
                                     </div>

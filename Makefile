@@ -1,6 +1,6 @@
 setup:
 	composer install
-	pnpm install
-	pnpm run build
+	npm install
+	npm run build
 	php artisan migrate --force
 	php artisan db:seed --force
