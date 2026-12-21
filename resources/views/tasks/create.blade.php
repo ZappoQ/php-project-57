@@ -4,7 +4,7 @@
             <h1 class="text-3xl font-bold text-gray-900 mb-4">Создать задачу</h1>
 
             <div class="bg-white shadow-sm sm:rounded-lg p-6 max-w-xl">
-                {{ html()->form('POST', route('tasks.store'))->open() }}
+                {{ html()->form('POST', route('tasks.store'))->attribute('novalidate')->open() }}
                 <div class="mb-4">
                     {{ html()->label('Имя', 'name')->class('block text-sm font-medium text-gray-700') }}
                     {{ html()->text('name', old('name'))->class('mt-1 block w-full border-gray-300 rounded-md shadow-sm') }}

@@ -4,7 +4,7 @@
             <h1 class="text-3xl font-bold text-gray-900 mb-4">Изменение задачи</h1>
 
             <div class="bg-white shadow-sm sm:rounded-lg p-6 max-w-xl">
-                {{ html()->modelForm($task, 'PUT', route('tasks.update', $task))->open() }}
+                {{ html()->modelForm($task, 'PUT', route('tasks.update', $task))->attribute('novalidate')->open() }}
                 <div class="mb-4">
                     {{ html()->label('Имя', 'name')->class('block text-sm font-medium text-gray-700') }}
                     {{ html()->text('name')->class('mt-1 block w-full border-gray-300 rounded-md shadow-sm') }}
