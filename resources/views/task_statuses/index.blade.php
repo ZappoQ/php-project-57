@@ -7,9 +7,13 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            @include('flash::message')
+
             @auth
                 <div class="mb-4">
-                    <a href="{{ route('task_statuses.create') }}" class="bg-blue-500 text-white px-4 py-2 rounded">Создать статус</a>
+                    <a href="{{ route('task_statuses.create') }}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+                        Создать статус
+                    </a>
                 </div>
             @endauth
 
@@ -25,20 +29,22 @@
                         @endauth
                     </tr>
                     </thead>
-                    <tbody>
+                    <tbody class="divide-y divide-gray-200">
                     @foreach ($statuses as $status)
                         <tr>
                             <td class="px-6 py-4">{{ $status->id }}</td>
                             <td class="px-6 py-4">{{ $status->name }}</td>
                             <td class="px-6 py-4">{{ $status->created_at?->format('d.m.Y') }}</td>
                             @auth
-                                <td class="px-6 py-4 flex space-x-2">
-                                    <a href="{{ route('task_statuses.edit', $status) }}" class="text-blue-600">Изменить</a>
-                                    <form method="POST" action="{{ route('task_statuses.destroy', $status) }}" onsubmit="return confirm('Вы уверены?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-red-600">Удалить</button>
-                                    </form>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center space-x-4">
+                                        <form method="POST" action="{{ route('task_statuses.destroy', $status) }}" onsubmit="return confirm('Вы уверены?');" class="inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-red-600 hover:text-red-800">Удалить</button>
+                                        </form>
+                                        <a href="{{ route('task_statuses.edit', $status) }}" class="text-blue-600 hover:text-blue-800">Изменить</a>
+                                    </div>
                                 </td>
                             @endauth
                         </tr>

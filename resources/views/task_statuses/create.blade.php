@@ -17,7 +17,7 @@
                         <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>
-                    <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Создать</button>
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Создать</button>
                 </form>
             </div>
         </div>
