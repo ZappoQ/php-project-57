@@ -14,9 +14,9 @@
                 <x-nav-link :href="route('task_statuses.index')" :active="request()->routeIs('task_statuses.*')">
                     {{ __('Статусы') }}
                 </x-nav-link>
-                <span class="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium leading-5 text-gray-500">
+                <x-nav-link :href="route('labels.index')" :active="request()->routeIs('labels.*')">
                     {{ __('Метки') }}
-                </span>
+                </x-nav-link>
             </div>
 
             @auth
@@ -54,7 +54,9 @@
             <x-responsive-nav-link :href="route('task_statuses.index')" :active="request()->routeIs('task_statuses.*')">
                 {{ __('Статусы') }}
             </x-responsive-nav-link>
-            <span class="block px-4 py-2 text-gray-500">{{ __('Метки') }}</span>
+            <x-responsive-nav-link :href="route('labels.index')" :active="request()->routeIs('labels.*')">
+                {{ __('Метки') }}
+            </x-responsive-nav-link>
         </div>
 
         @auth

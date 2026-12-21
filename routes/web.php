@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LabelController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TaskStatusController;
@@ -31,5 +32,11 @@ Route::resource('tasks', TaskController::class)
     ->except(['index', 'show']);
 Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
 Route::get('tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
+
+Route::resource('labels', LabelController::class)
+    ->parameters(['labels' => 'label'])
+    ->middleware('auth')
+    ->except(['index', 'show']);
+Route::get('labels', [LabelController::class, 'index'])->name('labels.index');
 
 require __DIR__.'/auth.php';

@@ -15,7 +15,7 @@
             <div class="hidden sm:flex items-center gap-8">
                 <a href="{{ route('tasks.index') }}" class="text-gray-700 hover:text-gray-900">Задачи</a>
                 <a href="{{ route('task_statuses.index') }}" class="text-gray-700 hover:text-gray-900">Статусы</a>
-                <span class="text-gray-500">Метки</span>
+                <a href="{{ route('labels.index') }}" class="text-gray-700 hover:text-gray-900">Метки</a>
             </div>
 
             <div class="hidden sm:flex items-center gap-3">

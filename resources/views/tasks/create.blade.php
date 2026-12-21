@@ -3,7 +3,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <h1 class="text-3xl font-bold text-gray-900 mb-4">Создать задачу</h1>
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+            <div class="bg-white shadow-sm sm:rounded-lg p-6 max-w-xl">
                 <form method="POST" action="{{ route('tasks.store') }}">
                     @csrf
                     <div class="mb-4">
@@ -47,6 +47,32 @@
                             @endforeach
                         </select>
                         @error('assigned_to_id')
+                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="mb-4 relative"
+                         x-data="{ open: false, selected: {{ json_encode(array_map('intval', old('labels', []))) }}, labels: {{ json_encode($labels->pluck('name', 'id')) }} }">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Метки</label>
+                        <button type="button" @click="open = !open"
+                                class="w-full text-left border border-gray-300 rounded-md shadow-sm px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <span x-show="selected.length === 0">Выбрать метки</span>
+                            <span x-show="selected.length > 0" x-text="selected.map(id => labels[id]).join(', ')"></span>
+                            <span class="float-right">▾</span>
+                        </button>
+                        <div x-show="open" @click.away="open = false"
+                             class="absolute z-50 mt-1 w-full bg-white border border-gray-300 rounded-md shadow-lg p-3 max-h-60 overflow-y-auto">
+                            @foreach ($labels as $label)
+                                <label class="flex items-center py-1">
+                                    <input type="checkbox" name="labels[]" value="{{ $label->id }}"
+                                           x-model.number="selected"
+                                           class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                        @checked(in_array($label->id, old('labels', [])))>
+                                    <span class="ms-2 text-sm text-gray-700">{{ $label->name }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                        @error('labels')
                         <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                         @enderror
                     </div>

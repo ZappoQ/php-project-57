@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Label;
 use App\Models\Task;
 use App\Models\TaskStatus;
 use App\Models\User;
@@ -38,8 +39,9 @@ class TaskController extends Controller
     {
         $statuses = TaskStatus::all();
         $users = User::all();
+        $labels = Label::all();
 
-        return view('tasks.create', compact('statuses', 'users'));
+        return view('tasks.create', compact('statuses', 'users', 'labels'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -49,11 +51,17 @@ class TaskController extends Controller
             'description' => ['nullable', 'string'],
             'status_id' => ['required', 'exists:task_statuses,id'],
             'assigned_to_id' => ['nullable', 'exists:users,id'],
+            'labels' => ['nullable', 'array'],
+            'labels.*' => ['exists:labels,id'],
         ]);
 
         $validated['created_by_id'] = auth()->id();
 
-        Task::create($validated);
+        $task = Task::create($validated);
+
+        if (! empty($validated['labels'])) {
+            $task->labels()->sync($validated['labels']);
+        }
 
         flash('Задача успешно создана')->success();
 
@@ -62,7 +70,7 @@ class TaskController extends Controller
 
     public function show(Task $task): View
     {
-        $task->load(['status', 'author', 'assignee']);
+        $task->load(['status', 'author', 'assignee', 'labels']);
 
         return view('tasks.show', compact('task'));
     }
@@ -71,8 +79,10 @@ class TaskController extends Controller
     {
         $statuses = TaskStatus::all();
         $users = User::all();
+        $labels = Label::all();
+        $task->load('labels');
 
-        return view('tasks.edit', compact('task', 'statuses', 'users'));
+        return view('tasks.edit', compact('task', 'statuses', 'users', 'labels'));
     }
 
     public function update(Request $request, Task $task): RedirectResponse
@@ -82,9 +92,12 @@ class TaskController extends Controller
             'description' => ['nullable', 'string'],
             'status_id' => ['required', 'exists:task_statuses,id'],
             'assigned_to_id' => ['nullable', 'exists:users,id'],
+            'labels' => ['nullable', 'array'],
+            'labels.*' => ['exists:labels,id'],
         ]);
 
         $task->update($validated);
+        $task->labels()->sync($validated['labels'] ?? []);
 
         flash('Задача успешно изменена')->success();
 
