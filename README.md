@@ -2,6 +2,8 @@
 
 [![hexlet-check](https://github.com/ZappoQ/php-project-57/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/ZappoQ/php-project-57/actions)
 
+[![CI](https://github.com/ZappoQ/php-project-57/actions/workflows/ci.yml/badge.svg)](https://github.com/ZappoQ/php-project-57/actions/workflows/ci.yml)
+
 Проектирование. Нормализация (и Денормализация) базы данных, связи между сущностями. ORM. PaaS. Трекинг ошибок в продакшене. Фреймворк Laravel.
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/php
