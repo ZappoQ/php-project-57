@@ -5,29 +5,38 @@
 
             <div class="flex flex-wrap items-center gap-2 mb-4">
                 <form method="GET" action="{{ route('tasks.index') }}" class="flex flex-wrap items-center gap-2">
-                    <select name="status_id" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
+                    <select name="filter[status_id]" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
                         <option value="">Статус</option>
                         @foreach ($statuses as $status)
-                            <option value="{{ $status->id }}" @selected(request('status_id') == $status->id)>
+                            <option value="{{ $status->id }}" @selected(request('filter.status_id') == $status->id)>
                                 {{ $status->name }}
                             </option>
                         @endforeach
                     </select>
 
-                    <select name="created_by_id" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
+                    <select name="filter[created_by_id]" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
                         <option value="">Автор</option>
                         @foreach ($users as $user)
-                            <option value="{{ $user->id }}" @selected(request('created_by_id') == $user->id)>
+                            <option value="{{ $user->id }}" @selected(request('filter.created_by_id') == $user->id)>
                                 {{ $user->name }}
                             </option>
                         @endforeach
                     </select>
 
-                    <select name="assigned_to_id" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
+                    <select name="filter[assigned_to_id]" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
                         <option value="">Исполнитель</option>
                         @foreach ($users as $user)
-                            <option value="{{ $user->id }}" @selected(request('assigned_to_id') == $user->id)>
+                            <option value="{{ $user->id }}" @selected(request('filter.assigned_to_id') == $user->id)>
                                 {{ $user->name }}
+                            </option>
+                        @endforeach
+                    </select>
+
+                    <select name="filter[labels]" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
+                        <option value="">Метка</option>
+                        @foreach ($labels as $label)
+                            <option value="{{ $label->id }}" @selected(request('filter.labels') == $label->id)>
+                                {{ $label->name }}
                             </option>
                         @endforeach
                     </select>

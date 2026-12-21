@@ -9,30 +9,28 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Spatie\QueryBuilder\AllowedFilter;
+use Spatie\QueryBuilder\QueryBuilder;
 
 class TaskController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = Task::with(['status', 'author', 'assignee']);
+        $tasks = QueryBuilder::for(Task::class)
+            ->with(['status', 'author', 'assignee', 'labels'])
+            ->allowedFilters(
+                AllowedFilter::exact('status_id'),
+                AllowedFilter::exact('created_by_id'),
+                AllowedFilter::exact('assigned_to_id'),
+                AllowedFilter::exact('labels', 'labels.id')
+            )
+            ->get();
 
-        if ($request->filled('status_id')) {
-            $query->where('status_id', $request->input('status_id'));
-        }
-
-        if ($request->filled('created_by_id')) {
-            $query->where('created_by_id', $request->input('created_by_id'));
-        }
-
-        if ($request->filled('assigned_to_id')) {
-            $query->where('assigned_to_id', $request->input('assigned_to_id'));
-        }
-
-        $tasks = $query->get();
         $statuses = TaskStatus::all();
         $users = User::all();
+        $labels = Label::all();
 
-        return view('tasks.index', compact('tasks', 'statuses', 'users'));
+        return view('tasks.index', compact('tasks', 'statuses', 'users', 'labels'));
     }
 
     public function create(): View
