@@ -5,40 +5,40 @@
 
             <div class="flex flex-wrap items-center gap-2 mb-4">
                 <form method="GET" action="{{ route('tasks.index') }}" class="flex flex-wrap items-center gap-2">
-                    <select name="status_id" class="border-gray-300 rounded-md shadow-sm">
+                    <select name="status_id" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
                         <option value="">Статус</option>
-                        @foreach ($statuses ?? [] as $status)
+                        @foreach ($statuses as $status)
                             <option value="{{ $status->id }}" @selected(request('status_id') == $status->id)>
                                 {{ $status->name }}
                             </option>
                         @endforeach
                     </select>
 
-                    <select name="created_by_id" class="border-gray-300 rounded-md shadow-sm">
+                    <select name="created_by_id" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
                         <option value="">Автор</option>
-                        @foreach ($users ?? [] as $user)
+                        @foreach ($users as $user)
                             <option value="{{ $user->id }}" @selected(request('created_by_id') == $user->id)>
                                 {{ $user->name }}
                             </option>
                         @endforeach
                     </select>
 
-                    <select name="assigned_to_id" class="border-gray-300 rounded-md shadow-sm">
+                    <select name="assigned_to_id" class="w-48 border-gray-300 rounded-md shadow-sm text-sm">
                         <option value="">Исполнитель</option>
-                        @foreach ($users ?? [] as $user)
+                        @foreach ($users as $user)
                             <option value="{{ $user->id }}" @selected(request('assigned_to_id') == $user->id)>
                                 {{ $user->name }}
                             </option>
                         @endforeach
                     </select>
 
-                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm">
                         Применить
                     </button>
                 </form>
 
                 @auth
-                    <a href="{{ route('tasks.create') }}" class="ml-auto bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+                    <a href="{{ route('tasks.create') }}" class="ml-auto bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm">
                         Создать задачу
                     </a>
                 @endauth

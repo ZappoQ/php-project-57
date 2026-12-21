@@ -11,11 +11,27 @@ use Illuminate\View\View;
 
 class TaskController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $tasks = Task::with(['status', 'author', 'assignee'])->get();
+        $query = Task::with(['status', 'author', 'assignee']);
 
-        return view('tasks.index', compact('tasks'));
+        if ($request->filled('status_id')) {
+            $query->where('status_id', $request->input('status_id'));
+        }
+
+        if ($request->filled('created_by_id')) {
+            $query->where('created_by_id', $request->input('created_by_id'));
+        }
+
+        if ($request->filled('assigned_to_id')) {
+            $query->where('assigned_to_id', $request->input('assigned_to_id'));
+        }
+
+        $tasks = $query->get();
+        $statuses = TaskStatus::all();
+        $users = User::all();
+
+        return view('tasks.index', compact('tasks', 'statuses', 'users'));
     }
 
     public function create(): View
@@ -85,7 +101,7 @@ class TaskController extends Controller
 
         $task->delete();
 
-        flash('Задача успешно удалена')->success();
+        flash('Задача успешно удалена')->error();
 
         return redirect()->route('tasks.index');
     }
