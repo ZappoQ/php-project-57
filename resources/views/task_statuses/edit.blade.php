@@ -1,19 +1,19 @@
 <x-app-layout>
-    <div class="py-12">
+    <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                <form method="POST" action="{{ route('task_statuses.update', $taskStatus) }}">
-                    @csrf
-                    @method('PUT')
-                    <div class="mb-4">
-                        <label for="name" class="block text-sm font-medium text-gray-700">Имя</label>
-                        <input id="name" name="name" type="text" value="{{ old('name', $taskStatus->name) }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
-                        @error('name')
-                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
-                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Сохранить</button>
-                </form>
+            <h1 class="text-3xl font-bold text-gray-900 mb-4">Изменение статуса</h1>
+
+            <div class="bg-white shadow-sm sm:rounded-lg p-6 max-w-xl">
+                {{ html()->modelForm($taskStatus, 'PUT', route('task_statuses.update', $taskStatus))->open() }}
+                <div class="mb-4">
+                    {{ html()->label('Имя', 'name')->class('block text-sm font-medium text-gray-700') }}
+                    {{ html()->text('name')->class('mt-1 block w-full border-gray-300 rounded-md shadow-sm')->required() }}
+                    @error('name')
+                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+                {{ html()->submit('Обновить')->class('bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded') }}
+                {{ html()->form()->close() }}
             </div>
         </div>
     </div>

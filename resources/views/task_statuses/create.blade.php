@@ -1,18 +1,19 @@
 <x-app-layout>
-    <div class="py-12">
+    <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                <form method="POST" action="{{ route('task_statuses.store') }}">
-                    @csrf
-                    <div class="mb-4">
-                        <label for="name" class="block text-sm font-medium text-gray-700">Имя</label>
-                        <input id="name" name="name" type="text" value="{{ old('name') }}" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
-                        @error('name')
-                        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-                        @enderror
-                    </div>
-                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">Создать</button>
-                </form>
+            <h1 class="text-3xl font-bold text-gray-900 mb-4">Создать статус</h1>
+
+            <div class="bg-white shadow-sm sm:rounded-lg p-6 max-w-xl">
+                {{ html()->form('POST', route('task_statuses.store'))->open() }}
+                <div class="mb-4">
+                    {{ html()->label('Имя', 'name')->class('block text-sm font-medium text-gray-700') }}
+                    {{ html()->text('name', old('name'))->class('mt-1 block w-full border-gray-300 rounded-md shadow-sm')->required() }}
+                    @error('name')
+                    <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+                {{ html()->submit('Создать')->class('bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded') }}
+                {{ html()->form()->close() }}
             </div>
         </div>
     </div>

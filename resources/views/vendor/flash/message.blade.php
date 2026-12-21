@@ -11,7 +11,7 @@
                     default => 'bg-blue-50 border-blue-300 text-blue-800',
                 };
             @endphp
-            <div class="px-4 py-3 rounded border text-sm {{ $classes }}">
+            <div role="alert" class="px-4 py-3 rounded border text-sm {{ $classes }}">
                 {!! $text !!}
             </div>
         @endforeach

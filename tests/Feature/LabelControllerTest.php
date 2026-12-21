@@ -79,4 +79,13 @@ class LabelControllerTest extends TestCase
         $response->assertRedirect(route('labels.index'));
         $this->assertDatabaseHas('labels', ['id' => $label->id]);
     }
+
+    public function test_edit_page_is_accessible_for_authenticated_user(): void
+    {
+        $user = User::factory()->create();
+        $label = Label::create(['name' => 'срочно']);
+
+        $response = $this->actingAs($user)->get(route('labels.edit', $label));
+        $response->assertOk();
+    }
 }

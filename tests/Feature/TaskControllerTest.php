@@ -98,4 +98,33 @@ class TaskControllerTest extends TestCase
         $response->assertRedirect(route('task_statuses.index'));
         $this->assertDatabaseHas('task_statuses', ['id' => $status->id]);
     }
+
+    public function test_show_page_is_accessible_for_guests(): void
+    {
+        $user = User::factory()->create();
+        $status = TaskStatus::create(['name' => 'новый']);
+        $task = Task::create([
+            'name' => 'Задача',
+            'status_id' => $status->id,
+            'created_by_id' => $user->id,
+        ]);
+
+        $response = $this->get(route('tasks.show', $task));
+        $response->assertOk();
+        $response->assertSee('Задача');
+    }
+
+    public function test_edit_page_is_accessible_for_authenticated_user(): void
+    {
+        $user = User::factory()->create();
+        $status = TaskStatus::create(['name' => 'новый']);
+        $task = Task::create([
+            'name' => 'Задача',
+            'status_id' => $status->id,
+            'created_by_id' => $user->id,
+        ]);
+
+        $response = $this->actingAs($user)->get(route('tasks.edit', $task));
+        $response->assertOk();
+    }
 }
