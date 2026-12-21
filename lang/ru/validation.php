@@ -12,7 +12,7 @@ return [
         'string' => ':attribute не может быть длиннее :max символов',
     ],
     'attributes' => [
-        'name' => 'Поле имени',
+        'name' => 'Имя',
         'email' => 'Email',
         'password' => 'Пароль',
         'description' => 'Описание',
