@@ -48,6 +48,15 @@ class TaskStatusControllerTest extends TestCase
         $this->assertDatabaseHas('task_statuses', ['id' => $status->id, 'name' => 'обновлённый статус']);
     }
 
+    public function test_edit_page_is_accessible_for_authenticated_user(): void
+    {
+        $user = User::factory()->create();
+        $status = TaskStatus::create(['name' => 'новый']);
+
+        $response = $this->actingAs($user)->get(route('task_statuses.edit', $status));
+        $response->assertOk();
+    }
+
     public function test_authenticated_user_can_delete_status(): void
     {
         $user = User::factory()->create();
@@ -57,14 +66,5 @@ class TaskStatusControllerTest extends TestCase
 
         $response->assertRedirect(route('task_statuses.index'));
         $this->assertDatabaseMissing('task_statuses', ['id' => $status->id]);
-    }
-
-    public function test_edit_page_is_accessible_for_authenticated_user(): void
-    {
-        $user = User::factory()->create();
-        $status = TaskStatus::create(['name' => 'новый']);
-
-        $response = $this->actingAs($user)->get(route('task_statuses.edit', $status));
-        $response->assertOk();
     }
 }

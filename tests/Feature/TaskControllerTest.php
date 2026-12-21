@@ -43,6 +43,21 @@ class TaskControllerTest extends TestCase
         ]);
     }
 
+    public function test_show_page_is_accessible_for_guests(): void
+    {
+        $user = User::factory()->create();
+        $status = TaskStatus::create(['name' => 'новый']);
+        $task = Task::create([
+            'name' => 'Задача',
+            'status_id' => $status->id,
+            'created_by_id' => $user->id,
+        ]);
+
+        $response = $this->get(route('tasks.show', $task));
+        $response->assertOk();
+        $response->assertSee('Задача');
+    }
+
     public function test_authenticated_user_can_update_task(): void
     {
         $user = User::factory()->create();
@@ -60,6 +75,20 @@ class TaskControllerTest extends TestCase
 
         $response->assertRedirect(route('tasks.index'));
         $this->assertDatabaseHas('tasks', ['id' => $task->id, 'name' => 'Новая задача']);
+    }
+
+    public function test_edit_page_is_accessible_for_authenticated_user(): void
+    {
+        $user = User::factory()->create();
+        $status = TaskStatus::create(['name' => 'новый']);
+        $task = Task::create([
+            'name' => 'Задача',
+            'status_id' => $status->id,
+            'created_by_id' => $user->id,
+        ]);
+
+        $response = $this->actingAs($user)->get(route('tasks.edit', $task));
+        $response->assertOk();
     }
 
     public function test_only_creator_can_delete_task(): void
@@ -97,34 +126,5 @@ class TaskControllerTest extends TestCase
         $response = $this->actingAs($user)->delete(route('task_statuses.destroy', $status));
         $response->assertRedirect(route('task_statuses.index'));
         $this->assertDatabaseHas('task_statuses', ['id' => $status->id]);
-    }
-
-    public function test_show_page_is_accessible_for_guests(): void
-    {
-        $user = User::factory()->create();
-        $status = TaskStatus::create(['name' => 'новый']);
-        $task = Task::create([
-            'name' => 'Задача',
-            'status_id' => $status->id,
-            'created_by_id' => $user->id,
-        ]);
-
-        $response = $this->get(route('tasks.show', $task));
-        $response->assertOk();
-        $response->assertSee('Задача');
-    }
-
-    public function test_edit_page_is_accessible_for_authenticated_user(): void
-    {
-        $user = User::factory()->create();
-        $status = TaskStatus::create(['name' => 'новый']);
-        $task = Task::create([
-            'name' => 'Задача',
-            'status_id' => $status->id,
-            'created_by_id' => $user->id,
-        ]);
-
-        $response = $this->actingAs($user)->get(route('tasks.edit', $task));
-        $response->assertOk();
     }
 }
