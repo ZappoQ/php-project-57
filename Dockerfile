@@ -5,7 +5,8 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     libicu-dev \
     git \
-    unzip
+    unzip \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN docker-php-ext-install pdo pdo_pgsql zip intl
 
@@ -21,7 +22,7 @@ WORKDIR /app
 
 COPY . .
 RUN composer install --no-interaction --prefer-dist
-RUN npm ci
+RUN npm ci --ignore-scripts
 RUN npm run build
 
 RUN touch database/database.sqlite
