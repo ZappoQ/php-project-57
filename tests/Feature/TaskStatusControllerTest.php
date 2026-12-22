@@ -20,7 +20,7 @@ class TaskStatusControllerTest extends TestCase
     public function test_guest_cannot_access_create_page(): void
     {
         $response = $this->get(route('task_statuses.create'));
-        $response->assertRedirect(route('login'));
+        $response->assertForbidden();
     }
 
     public function test_authenticated_user_can_create_status(): void

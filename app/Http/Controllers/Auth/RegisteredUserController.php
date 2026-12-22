@@ -37,7 +37,7 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        flash('Регистрация прошла успешно')->success();
+        flash(__('flash.user.registered'))->success();
 
         return redirect('/');
     }

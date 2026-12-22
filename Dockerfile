@@ -3,6 +3,7 @@ FROM php:8.5-cli
 RUN apt-get update && apt-get install -y \
     libpq-dev \
     libzip-dev \
+    libicu-dev \
     git \
     unzip
 
@@ -15,15 +16,14 @@ RUN php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');" \
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN curl -sL https://deb.nodesource.com/setup_22.x | bash -
 RUN apt-get install -y nodejs
-RUN npm install --global pnpm
 
 WORKDIR /app
 
 COPY . .
 RUN composer install --no-interaction --prefer-dist
-RUN pnpm install
-RUN pnpm run build
+RUN npm ci
+RUN npm run build
 
 RUN touch database/database.sqlite
 
-CMD ["bash", "-c", "php artisan migrate:refresh --seed --force && php artisan serve --host=0.0.0.0 --port=$PORT"]
+CMD ["bash", "-c", "php artisan migrate --seed --force && php artisan serve --host=0.0.0.0 --port=$PORT"]

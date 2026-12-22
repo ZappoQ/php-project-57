@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Task;
 use App\Models\TaskStatus;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -21,7 +20,7 @@ class TaskControllerTest extends TestCase
     public function test_guest_cannot_access_create_page(): void
     {
         $response = $this->get(route('tasks.create'));
-        $response->assertRedirect(route('login'));
+        $response->assertForbidden();
     }
 
     public function test_authenticated_user_can_create_task(): void
@@ -47,10 +46,9 @@ class TaskControllerTest extends TestCase
     {
         $user = User::factory()->create();
         $status = TaskStatus::create(['name' => 'новый']);
-        $task = Task::create([
+        $task = $user->createdTasks()->create([
             'name' => 'Задача',
             'status_id' => $status->id,
-            'created_by_id' => $user->id,
         ]);
 
         $response = $this->get(route('tasks.show', $task));
@@ -62,10 +60,9 @@ class TaskControllerTest extends TestCase
     {
         $user = User::factory()->create();
         $status = TaskStatus::create(['name' => 'новый']);
-        $task = Task::create([
+        $task = $user->createdTasks()->create([
             'name' => 'Старая задача',
             'status_id' => $status->id,
-            'created_by_id' => $user->id,
         ]);
 
         $response = $this->actingAs($user)->put(route('tasks.update', $task), [
@@ -81,10 +78,9 @@ class TaskControllerTest extends TestCase
     {
         $user = User::factory()->create();
         $status = TaskStatus::create(['name' => 'новый']);
-        $task = Task::create([
+        $task = $user->createdTasks()->create([
             'name' => 'Задача',
             'status_id' => $status->id,
-            'created_by_id' => $user->id,
         ]);
 
         $response = $this->actingAs($user)->get(route('tasks.edit', $task));
@@ -96,15 +92,14 @@ class TaskControllerTest extends TestCase
         $creator = User::factory()->create();
         $other = User::factory()->create();
         $status = TaskStatus::create(['name' => 'новый']);
-        $task = Task::create([
+        $task = $creator->createdTasks()->create([
             'name' => 'Задача',
             'status_id' => $status->id,
-            'created_by_id' => $creator->id,
         ]);
 
         // Не создатель — не может удалить
         $response = $this->actingAs($other)->delete(route('tasks.destroy', $task));
-        $response->assertRedirect(route('tasks.index'));
+        $response->assertForbidden();
         $this->assertDatabaseHas('tasks', ['id' => $task->id]);
 
         // Создатель — может
@@ -117,10 +112,9 @@ class TaskControllerTest extends TestCase
     {
         $user = User::factory()->create();
         $status = TaskStatus::create(['name' => 'новый']);
-        Task::create([
+        $user->createdTasks()->create([
             'name' => 'Задача',
             'status_id' => $status->id,
-            'created_by_id' => $user->id,
         ]);
 
         $response = $this->actingAs($user)->delete(route('task_statuses.destroy', $status));

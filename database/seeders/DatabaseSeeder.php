@@ -9,9 +9,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        TaskStatus::create(['name' => 'новый']);
-        TaskStatus::create(['name' => 'в работе']);
-        TaskStatus::create(['name' => 'на тестировании']);
-        TaskStatus::create(['name' => 'завершен']);
+        foreach (['новый', 'в работе', 'на тестировании', 'завершен'] as $name) {
+            TaskStatus::firstOrCreate(['name' => $name]);
+        }
     }
 }

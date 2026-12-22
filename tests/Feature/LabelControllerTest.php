@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Models\Label;
-use App\Models\Task;
 use App\Models\TaskStatus;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -22,7 +21,7 @@ class LabelControllerTest extends TestCase
     public function test_guest_cannot_access_create_page(): void
     {
         $response = $this->get(route('labels.create'));
-        $response->assertRedirect(route('login'));
+        $response->assertForbidden();
     }
 
     public function test_authenticated_user_can_create_label(): void
@@ -76,10 +75,9 @@ class LabelControllerTest extends TestCase
         $user = User::factory()->create();
         $status = TaskStatus::create(['name' => 'новый']);
         $label = Label::create(['name' => 'документация']);
-        $task = Task::create([
+        $task = $user->createdTasks()->create([
             'name' => 'Задача',
             'status_id' => $status->id,
-            'created_by_id' => $user->id,
         ]);
         $task->labels()->attach($label);
 

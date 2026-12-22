@@ -6,27 +6,64 @@
 
 [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=ZappoQ_php-project-57&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=ZappoQ_php-project-57)
 
-Проектирование. Нормализация (и Денормализация) базы данных, связи между сущностями. ORM. PaaS. Трекинг ошибок в продакшене. Фреймворк Laravel.
+Менеджер задач на Laravel: задачи со статусами, метками, авторами и исполнителями. Смотреть список может любой посетитель, создавать и изменять — только зарегистрированный пользователь, удалить задачу может только её автор.
+
+**Демо:** https://php-project-57-r43s.onrender.com
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/php
-Как это должно работать: https://files.hexlet.app/a/e74nrs
+
+## Возможности
+
+- регистрация и вход;
+- CRUD задач, статусов и меток;
+- фильтрация задач по статусу, автору, исполнителю и метке;
+- разграничение прав через политики Laravel;
+- отслеживание ошибок в Sentry.
 
 ## Стек
 
-- PHP
+- PHP 8.4+, Laravel 13
+- PostgreSQL (продакшен), SQLite (локально и в тестах)
+- Blade, Tailwind CSS, Alpine.js, Vite
+- spatie/laravel-html, spatie/laravel-query-builder, laracasts/flash
+- PHPUnit, Laravel Pint
+
+## Требования
+
+- PHP 8.4 или новее с расширениями `mbstring`, `xml`, `curl`, `intl`, `zip`, `pdo_sqlite` (или `pdo_pgsql`)
+- Composer 2
+- Node.js 22 и npm
+- Make
 
 ## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
 
 ```bash
 git clone https://github.com/ZappoQ/php-project-57.git
 cd php-project-57
+make setup
 ```
+
+`make setup` устанавливает зависимости, создаёт `.env` и ключ приложения, собирает фронтенд, выполняет миграции и заполняет статусы.
+
+## Настройка окружения
+
+По умолчанию используется SQLite, дополнительных настроек не нужно. Для PostgreSQL и Sentry укажите в `.env`:
+
+```dotenv
+DB_CONNECTION=pgsql
+DB_URL=postgresql://user:password@host:5432/database
+SENTRY_LARAVEL_DSN=
+```
+
+После смены базы выполните `php artisan migrate --seed`.
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```bash
+make start   # http://localhost:8000
+make test    # тесты
+make lint    # проверка стиля
+```
 
 ---
 
@@ -40,7 +77,3 @@ cd php-project-57
 ## О Хекслете
 
 [Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
-
-## Демо
-
-https://php-project-57-r43s.onrender.com

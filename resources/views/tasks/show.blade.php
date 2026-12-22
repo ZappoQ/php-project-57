@@ -2,28 +2,28 @@
     <div class="py-8">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <h1 class="text-3xl font-bold text-gray-900 mb-4">
-                Просмотр задачи: {{ $task->name }}
+                {{ __('views.task.show.title') }}: {{ $task->name }}
                 <span class="text-gray-400">⚙</span>
             </h1>
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 max-w-xl">
                 <div class="mb-2">
-                    <span class="font-semibold">Имя:</span> {{ $task->name }}
+                    <span class="font-semibold">{{ __('views.common.fields.name') }}:</span> {{ $task->name }}
                 </div>
                 <div class="mb-2">
-                    <span class="font-semibold">Статус:</span> {{ $task->status->name }}
+                    <span class="font-semibold">{{ __('views.task.fields.status') }}:</span> {{ $task->status->name }}
                 </div>
                 <div class="mb-2">
-                    <span class="font-semibold">Описание:</span> {{ $task->description }}
+                    <span class="font-semibold">{{ __('views.common.fields.description') }}:</span> {{ $task->description }}
                 </div>
                 <div class="mb-2">
-                    <span class="font-semibold">Автор:</span> {{ $task->author->name }}
+                    <span class="font-semibold">{{ __('views.task.fields.created_by') }}:</span> {{ $task->createdBy->name }}
                 </div>
                 <div class="mb-2">
-                    <span class="font-semibold">Исполнитель:</span> {{ $task->assignee?->name ?? '' }}
+                    <span class="font-semibold">{{ __('views.task.fields.assigned_to') }}:</span> {{ $task->assignedTo?->name }}
                 </div>
                 <div class="mb-2">
-                    <span class="font-semibold">Метки:</span>
+                    <span class="font-semibold">{{ __('views.task.fields.labels') }}:</span>
                     <div class="mt-2 flex flex-wrap gap-2">
                         @forelse ($task->labels as $label)
                             <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold">

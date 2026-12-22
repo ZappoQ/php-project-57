@@ -20,23 +20,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::resource('task_statuses', TaskStatusController::class)
-    ->parameters(['task_statuses' => 'taskStatus'])
-    ->middleware('auth')
-    ->except(['index']);
-Route::get('task_statuses', [TaskStatusController::class, 'index'])->name('task_statuses.index');
+Route::resources([
+    'task_statuses' => TaskStatusController::class,
+    'labels' => LabelController::class,
+], ['except' => 'show']);
 
-Route::resource('tasks', TaskController::class)
-    ->parameters(['tasks' => 'task'])
-    ->middleware('auth')
-    ->except(['index', 'show']);
-Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
-Route::get('tasks/{task}', [TaskController::class, 'show'])->name('tasks.show');
-
-Route::resource('labels', LabelController::class)
-    ->parameters(['labels' => 'label'])
-    ->middleware('auth')
-    ->except(['index', 'show']);
-Route::get('labels', [LabelController::class, 'index'])->name('labels.index');
+Route::resource('tasks', TaskController::class);
 
 require __DIR__.'/auth.php';
