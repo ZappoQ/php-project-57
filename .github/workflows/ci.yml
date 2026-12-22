@@ -39,7 +39,7 @@ jobs:
         run: php artisan test --coverage-clover=coverage.xml
 
       - name: SonarCloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
+        uses: SonarSource/sonarqube-scan-action@d209202bc7d53ff1cc128f7f907dac145c9d6ae9 # v8.3.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -48,6 +48,9 @@ jobs:
             -Dsonar.projectKey=ZappoQ_php-project-57
             -Dsonar.organization=zappoq
             -Dsonar.php.coverage.reportPaths=coverage.xml
+            -Dsonar.sources=app,bootstrap,config,database,lang,resources,routes,Dockerfile,.github
+            -Dsonar.tests=tests
+            -Dsonar.cpd.exclusions=lang/**
 
   lint:
     runs-on: ubuntu-latest
