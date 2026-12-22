@@ -26,6 +26,8 @@ class LabelController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255', 'unique:labels,name'],
             'description' => ['nullable', 'string'],
+        ], [
+            'name.unique' => 'Метка с таким именем уже существует',
         ]);
 
         Label::create($validated);
@@ -45,6 +47,8 @@ class LabelController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255', 'unique:labels,name,'.$label->id],
             'description' => ['nullable', 'string'],
+        ], [
+            'name.unique' => 'Метка с таким именем уже существует',
         ]);
 
         $label->update($validated);

@@ -25,6 +25,8 @@ class TaskStatusController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255', 'unique:task_statuses,name'],
+        ], [
+            'name.unique' => 'Статус с таким именем уже существует',
         ]);
 
         TaskStatus::create($validated);
@@ -43,6 +45,8 @@ class TaskStatusController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255', 'unique:task_statuses,name,'.$taskStatus->id],
+        ], [
+            'name.unique' => 'Статус с таким именем уже существует',
         ]);
 
         $taskStatus->update($validated);
