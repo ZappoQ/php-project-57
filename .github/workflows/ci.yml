@@ -51,6 +51,7 @@ jobs:
             -Dsonar.sources=app,bootstrap,config,database,lang,resources,routes,Dockerfile,.github
             -Dsonar.tests=tests
             -Dsonar.cpd.exclusions=lang/**
+            -Dsonar.coverage.exclusions=lang/**,database/**,bootstrap/**,routes/**,config/**
 
   lint:
     runs-on: ubuntu-latest
