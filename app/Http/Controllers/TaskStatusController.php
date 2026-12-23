@@ -79,7 +79,7 @@ class TaskStatusController extends Controller
 
         $taskStatus->delete();
 
-        flash(__('flash.task_status.deleted'))->error();
+        flash(__('flash.task_status.deleted'))->success();
 
         return redirect()->route('task_statuses.index');
     }

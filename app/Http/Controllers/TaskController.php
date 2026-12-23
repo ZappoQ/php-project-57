@@ -119,7 +119,7 @@ class TaskController extends Controller
 
         $task->delete();
 
-        flash(__('flash.task.deleted'))->error();
+        flash(__('flash.task.deleted'))->success();
 
         return redirect()->route('tasks.index');
     }

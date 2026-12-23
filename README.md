@@ -1,9 +1,7 @@
 # Менеджер задач (PHP)
 
 [![hexlet-check](https://github.com/ZappoQ/php-project-57/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/ZappoQ/php-project-57/actions)
-
 [![CI](https://github.com/ZappoQ/php-project-57/actions/workflows/ci.yml/badge.svg)](https://github.com/ZappoQ/php-project-57/actions/workflows/ci.yml)
-
 [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=ZappoQ_php-project-57&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=ZappoQ_php-project-57)
 
 Менеджер задач на Laravel: задачи со статусами, метками, авторами и исполнителями. Смотреть список может любой посетитель, создавать и изменять — только зарегистрированный пользователь, удалить задачу может только её автор.
@@ -18,6 +16,7 @@
 - CRUD задач, статусов и меток;
 - фильтрация задач по статусу, автору, исполнителю и метке;
 - разграничение прав через политики Laravel;
+- профиль пользователя; аккаунт автора задач удалить нельзя, чтобы задачи команды не пропали;
 - отслеживание ошибок в Sentry.
 
 ## Стек

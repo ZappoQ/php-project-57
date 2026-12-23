@@ -48,6 +48,13 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        // Задачи общие для команды, поэтому автора задач удалить нельзя
+        if ($user->createdTasks()->exists()) {
+            flash(__('flash.user.delete_failed'))->error();
+
+            return Redirect::route('profile.edit');
+        }
+
         Auth::logout();
 
         $user->delete();

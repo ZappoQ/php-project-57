@@ -108,17 +108,17 @@ class TaskControllerTest extends TestCase
         $this->assertDatabaseMissing('tasks', ['id' => $task->id]);
     }
 
-    public function test_status_with_task_cannot_be_deleted(): void
+    public function test_successful_delete_shows_success_message(): void
     {
         $user = User::factory()->create();
         $status = TaskStatus::create(['name' => 'новый']);
-        $user->createdTasks()->create([
+        $task = $user->createdTasks()->create([
             'name' => 'Задача',
             'status_id' => $status->id,
         ]);
 
-        $response = $this->actingAs($user)->delete(route('task_statuses.destroy', $status));
-        $response->assertRedirect(route('task_statuses.index'));
-        $this->assertDatabaseHas('task_statuses', ['id' => $status->id]);
+        $this->actingAs($user)->delete(route('tasks.destroy', $task));
+
+        $this->assertSame('success', session('flash_notification')->first()->level);
     }
 }

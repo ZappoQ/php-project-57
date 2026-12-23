@@ -22,5 +22,6 @@ return [
     ],
     'user' => [
         'registered' => 'Registration successful',
+        'delete_failed' => 'Failed to delete account: you are the author of tasks that must be kept',
     ],
 ];

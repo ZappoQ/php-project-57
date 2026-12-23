@@ -32,9 +32,6 @@ return [
         'subtitle' => 'A simple task manager built with Laravel',
         'button' => 'Go to tasks',
     ],
-    'dashboard' => [
-        'logged_in' => 'You\'re logged in.',
-    ],
     'task' => [
         'fields' => [
             'status' => 'Status',
@@ -105,6 +102,10 @@ return [
                 'update' => 'Update',
             ],
         ],
+    ],
+    'profile' => [
+        'delete_hint' => 'You can delete your account only if you have not created any tasks. Tasks assigned to you will be kept without an assignee.',
+        'delete_confirm' => 'A deleted account cannot be restored. Enter your password to confirm.',
     ],
     'auth' => [
         'fields' => [

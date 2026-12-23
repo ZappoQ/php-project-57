@@ -81,7 +81,7 @@ class LabelController extends Controller
 
         $label->delete();
 
-        flash(__('flash.label.deleted'))->error();
+        flash(__('flash.label.deleted'))->success();
 
         return redirect()->route('labels.index');
     }

@@ -51,4 +51,11 @@ class AuthenticationTest extends TestCase
         $this->assertGuest();
         $response->assertRedirect('/');
     }
+
+    public function test_authenticated_user_is_redirected_home_from_login_page(): void
+    {
+        $response = $this->actingAs(User::factory()->create())->get('/login');
+
+        $response->assertRedirect('/');
+    }
 }

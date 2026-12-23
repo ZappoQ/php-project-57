@@ -68,6 +68,7 @@ class LabelControllerTest extends TestCase
 
         $response->assertRedirect(route('labels.index'));
         $this->assertDatabaseMissing('labels', ['id' => $label->id]);
+        $this->assertSame('success', session('flash_notification')->first()->level);
     }
 
     public function test_label_used_in_task_cannot_be_deleted(): void

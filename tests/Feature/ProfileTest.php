@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\TaskStatus;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -95,5 +96,51 @@ class ProfileTest extends TestCase
             ->assertRedirect('/profile');
 
         $this->assertNotNull($user->fresh());
+    }
+
+    public function test_author_of_tasks_cannot_delete_their_account(): void
+    {
+        $author = User::factory()->create();
+        $assignee = User::factory()->create();
+        $status = TaskStatus::create(['name' => 'новый']);
+        $task = $author->createdTasks()->create([
+            'name' => 'Задача',
+            'status_id' => $status->id,
+            'assigned_to_id' => $assignee->id,
+        ]);
+
+        $response = $this->actingAs($author)->delete('/profile', ['password' => 'password']);
+
+        $response->assertRedirect('/profile');
+        $this->assertAuthenticatedAs($author);
+        $this->assertNotNull($author->fresh());
+        $this->assertNotNull($task->fresh());
+    }
+
+    public function test_tasks_are_kept_when_assignee_deletes_their_account(): void
+    {
+        $author = User::factory()->create();
+        $assignee = User::factory()->create();
+        $status = TaskStatus::create(['name' => 'новый']);
+        $task = $author->createdTasks()->create([
+            'name' => 'Задача',
+            'status_id' => $status->id,
+            'assigned_to_id' => $assignee->id,
+        ]);
+
+        $this->actingAs($assignee)->delete('/profile', ['password' => 'password']);
+
+        $this->assertNull($assignee->fresh());
+        $this->assertNotNull($task->fresh());
+        $this->assertNull($task->fresh()->assigned_to_id);
+    }
+
+    public function test_menu_contains_profile_link_for_authenticated_user_only(): void
+    {
+        $this->get('/')->assertDontSee(route('profile.edit'));
+
+        $this->actingAs(User::factory()->create())
+            ->get('/')
+            ->assertSee(route('profile.edit'));
     }
 }
