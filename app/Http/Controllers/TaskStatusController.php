@@ -14,7 +14,7 @@ class TaskStatusController extends Controller
     {
         Gate::authorize('viewAny', TaskStatus::class);
 
-        $statuses = TaskStatus::all();
+        $statuses = TaskStatus::orderBy('id')->paginate(15);
 
         return view('task_statuses.index', compact('statuses'));
     }

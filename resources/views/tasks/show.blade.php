@@ -3,7 +3,10 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <h1 class="text-3xl font-bold text-gray-900 mb-4">
                 {{ __('views.task.show.title') }}: {{ $task->name }}
-                <span class="text-gray-400">⚙</span>
+                @can('update', $task)
+                    <a href="{{ route('tasks.edit', $task) }}" class="text-gray-400 hover:text-blue-600"
+                       title="{{ __('views.common.actions.edit') }}" aria-label="{{ __('views.common.actions.edit') }}">⚙</a>
+                @endcan
             </h1>
 
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 max-w-xl">

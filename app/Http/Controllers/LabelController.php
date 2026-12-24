@@ -14,7 +14,7 @@ class LabelController extends Controller
     {
         Gate::authorize('viewAny', Label::class);
 
-        $labels = Label::all();
+        $labels = Label::orderBy('id')->paginate(15);
 
         return view('labels.index', compact('labels'));
     }

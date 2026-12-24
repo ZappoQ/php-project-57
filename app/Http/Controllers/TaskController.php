@@ -27,7 +27,9 @@ class TaskController extends Controller
                 AllowedFilter::exact('assigned_to_id'),
                 AllowedFilter::exact('labels', 'labels.id')
             )
-            ->get();
+            ->orderBy('id')
+            ->paginate(15)
+            ->withQueryString();
 
         $statuses = TaskStatus::all();
         $users = User::all();

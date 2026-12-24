@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h1 class="text-3xl font-bold text-gray-900 mb-4">{{ __('views.task.index.title') }}</h1>
             <div class="flex flex-wrap items-center gap-2 mb-4">
                 <form method="GET" action="{{ route('tasks.index') }}" class="flex flex-wrap items-center gap-2">
@@ -50,7 +50,7 @@
                     </a>
                 @endcan
             </div>
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="bg-white overflow-x-auto shadow-sm sm:rounded-lg">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead>
                     <tr>
@@ -81,7 +81,9 @@
                             @auth
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center space-x-4">
-                                        <a href="{{ route('tasks.edit', $task) }}" class="text-blue-600 hover:text-blue-800">{{ __('views.common.actions.edit') }}</a>
+                                        @can('update', $task)
+                                            <a href="{{ route('tasks.edit', $task) }}" class="text-blue-600 hover:text-blue-800">{{ __('views.common.actions.edit') }}</a>
+                                        @endcan
                                         @can('delete', $task)
                                             <a href="#" onclick="event.preventDefault(); if (confirm(@js(__('views.common.actions.confirm')))) { document.getElementById('delete-form-{{ $task->id }}').submit(); }" class="text-red-600 hover:text-red-800">{{ __('views.common.actions.delete') }}</a>
                                             <form id="delete-form-{{ $task->id }}" method="POST" action="{{ route('tasks.destroy', $task) }}" class="hidden">
@@ -96,6 +98,10 @@
                     @endforeach
                     </tbody>
                 </table>
+            </div>
+
+            <div class="mt-4">
+                {{ $tasks->links() }}
             </div>
         </div>
     </div>
